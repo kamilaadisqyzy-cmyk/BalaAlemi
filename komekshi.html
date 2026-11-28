@@ -21,7 +21,7 @@ h1{font-size:clamp(26px,3.4vw,40px);margin:0 0 8px;color:#1d3a8f;line-height:1.1
 .who{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.who input{font:inherit;font-size:18px;padding:12px 14px;border:2px solid #e6e2f0;border-radius:14px;min-width:220px;flex:1}
 .grid{overflow-x:auto}table{border-collapse:separate;border-spacing:6px;width:100%;min-width:720px}
 th{font-size:15px;color:#5b6685;font-weight:900;padding:4px}th.day.today{color:#fff;background:#5a2fa0;border-radius:12px}
-td.task{text-align:left;font-weight:800;font-size:16px;white-space:nowrap}td.task .ti{width:46px;height:46px;border-radius:12px;background:#fff6dc;display:inline-grid;place-items:center;vertical-align:middle;margin-right:8px;overflow:hidden;font-size:28px}td.task .ti img{width:100%;height:100%;object-fit:cover}
+td.task{text-align:left;font-weight:800;font-size:16px;white-space:nowrap}td.task .ti{width:64px;height:64px;border-radius:12px;background:#fff6dc;display:inline-grid;place-items:center;vertical-align:middle;margin-right:8px;overflow:hidden;font-size:28px}td.task .ti img{width:100%;height:100%;object-fit:cover}
 td.task button{background:none;padding:0;font-weight:800;color:inherit;font-size:16px;text-align:left}
 .cell{width:100%;aspect-ratio:1;min-width:52px;border-radius:16px;background:#f5f3fb;border:2px dashed #ddd6ef;font-size:30px;display:grid;place-items:center;color:#c9c1de}
 .cell.on{background:radial-gradient(circle,#fff3b0,#ffd54a);border:2px solid #f0b400;color:#fff;animation:pop .45s}
@@ -48,7 +48,7 @@ dialog{border:0;border-radius:24px;padding:20px;width:min(760px,94vw)}dialog::ba
 const $=s=>document.querySelector(s);
 const TASKS=[['dish','🍽️','Ыдыс жинадым'],['flower','🪴','Гүл суардым'],['toys','🧸','Ойыншықтарымды жинадым'],['bed','🛏️','Төсегімді жинадым'],['pet','🐱','Үй жануарына тамақ бердім'],['table','🥣','Дастарқан жаюға көмектестім']];
 const DAYS=['Дс','Сс','Ср','Бс','Жм','Сн','Жс'],GOAL=20;
-const FAM_OFF=null;let au=null,raf=0;
+const FAM_OFF={"1":[0,5.378],"2":[5.878,7.636],"3":[8.136,11.329],"4":[11.829,16.553],"5":[17.053,18.166],"6":[18.666,19.8],"7":[20.3,21.895],"8":[22.395,23.783],"9":[24.283,26.195],"10":[26.695,28.767]};let au=null,raf=0;
 function play(n){if(!FAM_OFF||!FAM_OFF[n])return false;try{if(!au){au=new Audio('audio/home.mp3');au.preload='auto'}cancelAnimationFrame(raf);au.pause();const o=FAM_OFF[n],b=$('#voBtn');b.classList.add('talk');const go=()=>{au.currentTime=o[0];au.play().catch(()=>{});const t=()=>{if(au.currentTime>=o[1]+.05||au.ended){au.pause();b.classList.remove('talk');return}raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)};au.readyState>=1?go():(au.addEventListener('loadedmetadata',go,{once:true}),au.load());return true}catch(e){return false}}
 function say(v){if(!play(v[0])){try{const u=new SpeechSynthesisUtterance(v[1]);u.lang='kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}}
 let S={name:'',marks:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem('ba-helper')||'{}'))}catch(e){}

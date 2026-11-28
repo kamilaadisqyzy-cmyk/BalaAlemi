@@ -65,8 +65,8 @@ const FAM=[
  {k:'ini',n:'Іні',acc:'Ініні',e:'👦',x:68,y:68,ex:'Іні — менен кіші ер бала.'},
  {k:'sinli',n:'Сіңлі',acc:'Сіңліні',e:'👶',x:86,y:66,ex:'Сіңлі — менен кіші қыз.'}];
 /* дыбыс: audio/fam.mp3 ішіндегі бөліктер (жазылған соң толтырылады) */
-const FAM_OFF=null; let au=null,auEnd=0,raf=0;
-const VN={intro:1,learnIntro:2,win:21,ok:[22,23],bad:24};FAM.forEach((f,i)=>{f.vTap=3+i;f.vFind=12+i});
+const FAM_OFF={"1":[0,5.303],"2":[5.803,8.701],"3":[9.201,11.393],"4":[11.893,14.114],"5":[14.614,16.479],"6":[16.979,18.941],"7":[19.441,21.925],"8":[22.425,24.843],"9":[25.343,26.718],"10":[27.218,29.518],"11":[30.018,32.427],"12":[32.927,34.042],"13":[34.542,35.683],"14":[36.183,37.293],"15":[37.793,38.9],"16":[39.4,40.511],"17":[41.011,42.149],"18":[42.649,43.865],"19":[44.365,45.441],"20":[45.941,47.218],"21":[47.718,51.015],"22":[51.515,52.737]}; let au=null,auEnd=0,raf=0;
+const VN={intro:1,learnIntro:2,win:21,bad:22};FAM.forEach((f,i)=>{f.vTap=3+i;f.vFind=12+i});
 function play(n){if(!FAM_OFF||!FAM_OFF[n])return false;try{if(!au){au=new Audio('audio/fam.mp3');au.preload='auto'}cancelAnimationFrame(raf);au.pause();const o=FAM_OFF[n];auEnd=o[1]+.05;const b=$('#voBtn');b.classList.add('talk');const go=()=>{au.currentTime=o[0];au.play().catch(()=>{});const t=()=>{if(au.currentTime>=auEnd||au.ended){au.pause();b.classList.remove('talk');return}raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)};au.readyState>=1?go():(au.addEventListener('loadedmetadata',go,{once:true}),au.load());return true}catch(e){return false}}
 function speakTTS(t){try{if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t.replace(/[^\p{L}\p{N}\s.,!?—-]/gu,''));u.lang='kk-KZ';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function say(v){const n=Array.isArray(v)?v[0]:v,t=Array.isArray(v)?v[1]:'';if(!play(n)&&t)speakTTS(t)}
