@@ -29,7 +29,7 @@ textarea{width:100%;font:inherit;font-size:16px;border:2px solid #e6e2f0;border-
 .res h3{margin:18px 0 8px;color:#1d3a8f}.row{display:grid;grid-template-columns:minmax(120px,240px) 1fr 50px;gap:10px;align-items:center;margin:6px 0;font-weight:700;font-size:15px}
 .row .b{height:22px;border-radius:999px;background:#f1edfa;overflow:hidden}.row .b i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7ad37f,#2fa84f)}
 </style></head><body>
-<header class="top"><div class="brand"><span>📝</span>Ата-аналар сауалнамасы</div><div class="tb"><a class="sm" href="index.html#s-natizhe">📊 Нәтижелер</a><a class="sm" href="index.html#s-family">← Сайтқа</a></div></header>
+<header class="top"><div class="brand"><span>📝</span>Ата-аналар сауалнамасы</div><div class="tb"><a class="sm" href="#res" onclick="setTimeout(showRes,0)">📊 Нәтижелер</a><a class="sm" href="index.html#s-family">← Сайтқа</a></div></header>
 <div class="wrap"><main class="sheet" id="main">
 <h1>Балаңыз үйде қай ойынды ұнатады?</h1>
 <p class="lead">Құрметті ата-ана! Сауалнама 1 минут алады. Жауаптарыңыз ойындарды жақсартуға көмектеседі. Аты-жөніңіз сұралмайды.</p>
@@ -39,8 +39,9 @@ textarea{width:100%;font:inherit;font-size:16px;border:2px solid #e6e2f0;border-
 <div class="q"><h2>4. Ойындардан кейін балаңызда қандай өзгеріс байқадыңыз?</h2><p class="note">Бірнешеуін таңдауға болады.</p><div class="opts" data-q="gain" data-multi="1"></div></div>
 <div class="q"><h2>5. Тілек-ұсынысыңыз (міндетті емес)</h2><textarea id="wish" maxlength="400" placeholder="Мысалы: ертегі ойындары көбірек болса..."></textarea></div>
 <button class="pri" id="send">✅ Жіберу</button>
-<p class="note" style="margin-top:14px">ℹ️ Жауаптар осы құрылғыда сақталады және сайттың «Нәтижелер» бөлімінде диаграмма болып көрінеді. Ата-аналар жиналысында бір планшеттен кезекпен толтыруға ыңғайлы. Өз телефоныңыздан толтырсаңыз, «Тәрбиешіге жіберу» батырмасы арқылы жауабыңызды WhatsApp-қа жібере аласыз.</p>
-</main></div><div id="toast"></div>
+<p class="note" style="margin-top:14px">ℹ️ Жауаптар осы құрылғыда сақталады және осы беттің төменгі жағындағы «Жиналған жауаптар» бөлімінде диаграмма болып көрінеді. Ата-аналар жиналысында бір планшеттен кезекпен толтыруға ыңғайлы. Өз телефоныңыздан толтырсаңыз, «Тәрбиешіге жіберу» батырмасы арқылы жауабыңызды WhatsApp-қа жібере аласыз.</p>
+</main>
+<section class="sheet res" id="res" style="margin-top:20px"></section></div><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
 const GAMES=[['animals3d','Жануарды таны'],['balloons3d','Түсін тап: шарлар'],['shapes3d','3D пішіндер'],['count3d','Пішіндер қаласы'],['riddle','Жұмбақ шешейік'],['memory','Маскалар: жұбын тап'],['place','Көлеңкесін тап'],['seasons','Жыл мезгілдері'],['babies','Кімнің төлі?'],['homes','Кім қайда тұрады?'],['paint3d','3D бояу'],['studio','Шеберхана: боя'],['builder3d','3D конструктор'],['emotions3d','Көңіл күйді тап'],['bunny3d','Қоянша секір'],['moves3d','Қимылды қайтала'],['flower3d','Гүл өсіреміз'],['sink3d','Батады ма?']];
@@ -51,6 +52,14 @@ $('#games').querySelectorAll('.g').forEach(b=>b.onclick=()=>{const k=b.dataset.k
 document.querySelectorAll('.opts').forEach(box=>{const q=box.dataset.q,m=box.dataset.multi;box.innerHTML=OPT[q].map(o=>`<button class="o">${o}</button>`).join('');box.querySelectorAll('.o').forEach(b=>b.onclick=()=>{const v=b.textContent;if(m){const i=A[q].indexOf(v);i>=0?A[q].splice(i,1):A[q].push(v);b.classList.toggle('on')}else{A[q]=v;box.querySelectorAll('.o').forEach(x=>x.classList.toggle('on',x===b))}})});
 $('#send').onclick=()=>{if(!A.games.length){toast('Кемінде бір ойынды таңдаңыз 🙂');return}A.wish=$('#wish').value.trim();A.t=Date.now();let L=[];try{L=JSON.parse(localStorage.getItem('ba-survey')||'[]')}catch(e){}L.push(A);try{localStorage.setItem('ba-survey',JSON.stringify(L))}catch(e){}
  const name=k=>(GAMES.find(g=>g[0]===k)||[k,k])[1];const txt='«Балдәуреннің цифрлық әлемі» сауалнамасы:\n1) Ұнайтын ойындар: '+A.games.map(name).join(', ')+'\n2) Жиілігі: '+(A.freq||'—')+'\n3) Бірге ойнайды: '+(A.who.join(', ')||'—')+'\n4) Өзгерістер: '+(A.gain.join(', ')||'—')+(A.wish?'\n5) Тілек: '+A.wish:'');
- $('#main').innerHTML=`<div class="done"><div class="em">💛</div><h1>Рақмет, құрметті ата-ана!</h1><p class="lead">Жауабыңыз сақталды. Осы құрылғыда барлығы ${L.length} жауап жиналды.</p><p><a class="pri" style="text-decoration:none;display:inline-block" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">📲 Тәрбиешіге WhatsApp арқылы жіберу</a></p><p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="sec" onclick="location.reload()">➕ Келесі ата-ана толтырады</button><a class="sec" style="text-decoration:none" href="index.html#s-natizhe">📊 Нәтижелерді көру</a></p></div>`;window.scrollTo(0,0)};
+ $('#main').innerHTML=`<div class="done"><div class="em">💛</div><h1>Рақмет, құрметті ата-ана!</h1><p class="lead">Жауабыңыз сақталды. Осы құрылғыда барлығы ${L.length} жауап жиналды.</p><p><a class="pri" style="text-decoration:none;display:inline-block" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">📲 Тәрбиешіге WhatsApp арқылы жіберу</a></p><p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="sec" onclick="location.reload()">➕ Келесі ата-ана толтырады</button><button class="sec" onclick="showRes();document.getElementById(\'res\').scrollIntoView()">📊 Нәтижелерді көру</button></p></div>`;window.scrollTo(0,0)};
+function showRes(){let L=[];try{L=JSON.parse(localStorage.getItem('ba-survey')||'[]')}catch(e){}const R=$('#res');const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ if(!L.length){R.innerHTML='<h1>📊 Жиналған жауаптар</h1><p class="lead">Әзірге жауап жоқ.</p>';return}
+ const nm=k=>(GAMES.find(g=>g[0]===k)||[k,k])[1];const cnt=f=>{const m={};L.forEach(a=>[].concat(f(a)||[]).forEach(v=>{if(v)m[v]=(m[v]||0)+1}));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+ const bars=(t,E,n=x=>x)=>E.length?`<h3>${t}</h3>${E.map(([k,v])=>`<div class="row"><span>${esc(n(k))}</span><div class="b"><i style="width:${Math.round(v/E[0][1]*100)}%"></i></div><b>${v}</b></div>`).join('')}`:'';
+ const W=L.filter(a=>a.wish).slice(-8).reverse();
+ R.innerHTML=`<h1>📊 Жиналған жауаптар</h1><p class="lead">Осы құрылғыда барлығы <b>${L.length}</b> ата-ана жауап берді.</p>`+bars('Балаларға ең ұнайтын ойындар',cnt(a=>a.games),nm)+bars('Ойнау жиілігі',cnt(a=>a.freq))+bars('Үйде кіммен бірге ойнайды',cnt(a=>a.who))+bars('Ата-аналар байқаған өзгерістер',cnt(a=>a.gain))+(W.length?'<h3>Тілек-ұсыныстар</h3>'+W.map(a=>`<p class="note">💬 ${esc(a.wish)}</p>`).join(''):'')+'<p><button class="sec" id="svc">Жауаптарды тазалау</button></p>';
+ $('#svc').onclick=e=>{if(e.target._c){localStorage.removeItem('ba-survey');showRes()}else{e.target._c=1;e.target.textContent='Растау: барлығын тазалау'}}}
+showRes();
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3000)}
 </script></body></html>
